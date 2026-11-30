@@ -97,7 +97,7 @@ public class KrogerClient {
         return (response == null || response.data() == null) ? List.of() : response.data();
     }
 
-    public Optional<ScoredProduct> pickBest(String rawLine) {
+    public Optional<ScoredProduct> getBestItemForRawSearchTerm(String rawLine) {
         List<KrogerItemDto> candidates = getProductsForRawTerm(rawLine);
         Set<String> query = normalizer.stemmedTokens(rawLine);
         if (query.isEmpty() || candidates == null) {

@@ -47,7 +47,7 @@ public class KrogerItemTest {
     @Test
     public void retrieveNewItemAndSave() {
         String rawTerm = "1 gallon 2% milk";
-        Optional<ScoredProduct> bestResult = krogerClient.pickBest(rawTerm);
+        Optional<ScoredProduct> bestResult = krogerClient.getBestItemForRawSearchTerm(rawTerm);
         KrogerItemDto bestResultDto = bestResult.get().product();
         krogerItemRepository.save(KrogerItem.from(bestResultDto, normalizer.tokenize(rawTerm), normalizer.standardize(rawTerm), bestResult.get().coverage()));
         System.out.println(bestResultDto.toString());

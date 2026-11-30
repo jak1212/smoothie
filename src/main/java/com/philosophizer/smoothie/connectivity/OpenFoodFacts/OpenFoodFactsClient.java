@@ -34,8 +34,7 @@ public class OpenFoodFactsClient {
             return execution.execute(request, body);}
             ).requestFactory(timeouts()).build();
 
-//    @Autowired
-//    public SearchTermNormalizer searchTermNormalizer;
+
 
     private static final Duration EXPIRY_SKEW = Duration.ofSeconds(60);
     private static final Logger log = LoggerFactory.getLogger(OpenFoodFactsClient.class);

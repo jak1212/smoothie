@@ -22,7 +22,7 @@ public class SmoothieMain {
     @Bean
     CommandLineRunner debugRun(KrogerClient krogerClient, SearchTermNormalizer searchTermNormalizer) {
         return args -> {
-            Optional<ScoredProduct> token = krogerClient.pickBest("milk chocolate");
+            Optional<ScoredProduct> token = krogerClient.getBestItemForRawSearchTerm("milk chocolate");
 
             System.out.println(token.toString());
 
