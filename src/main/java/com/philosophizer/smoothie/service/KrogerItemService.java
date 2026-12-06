@@ -4,6 +4,7 @@ import com.philosophizer.smoothie.connectivity.kroger.KrogerClient;
 import com.philosophizer.smoothie.model.Kroger.KrogerItemDto;
 import com.philosophizer.smoothie.model.Kroger.ScoredProduct;
 import com.philosophizer.smoothie.model.KrogerItem;
+import com.philosophizer.smoothie.model.MatchStatus;
 import com.philosophizer.smoothie.repository.KrogerItemRepository;
 import com.philosophizer.smoothie.utils.SearchTermNormalizer;
 import org.slf4j.Logger;
@@ -81,6 +82,12 @@ public class KrogerItemService {
         KrogerItem item = krogerClient.getBestItemForRawSearchTerm(rawLine)   // throws on API errors, so nothing is cached
                 .map(best -> KrogerItem.from(best.product(), searchKey, query, best.coverage()))
                 .orElseGet(() -> KrogerItem.noMatch(searchKey));
+
+        if(!item.getUpc().isEmpty()){
+            item.setStatus(MatchStatus.MATCH);
+        }else {
+            item.setStatus(MatchStatus.NO_MATCH);
+        }
 
         krogerItemRepository.save(item);               // saves NO_MATCH too
         return item;

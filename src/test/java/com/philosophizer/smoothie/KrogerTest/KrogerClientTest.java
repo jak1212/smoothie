@@ -1,4 +1,4 @@
-package com.philosophizer.smoothie.KrogerClient;
+package com.philosophizer.smoothie.KrogerTest;
 
 import com.philosophizer.smoothie.connectivity.kroger.KrogerClient;
 import com.philosophizer.smoothie.model.Kroger.KrogerItemDto;

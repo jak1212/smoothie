@@ -1,9 +1,8 @@
-package com.philosophizer.smoothie.OpenFoodFacts;
+package com.philosophizer.smoothie.OpenFoodFactsTest;
 
 import com.philosophizer.smoothie.configuration.aws.DynamoDbConfig;
 import com.philosophizer.smoothie.connectivity.OpenFoodFacts.OpenFoodFactsClient;
 import com.philosophizer.smoothie.model.MatchStatus;
-import com.philosophizer.smoothie.model.OpenFoodFacts.OpenFoodFactsProduct;
 import com.philosophizer.smoothie.model.OpenFoodFacts.OpenFoodFactsResponse;
 import com.philosophizer.smoothie.model.OpenFoodFactsItem;
 import com.philosophizer.smoothie.repository.OpenFoodFactsRepository;
@@ -12,8 +11,6 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import software.amazon.awssdk.enhanced.dynamodb.TableSchema;
-
-import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
 

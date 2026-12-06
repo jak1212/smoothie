@@ -1,4 +1,4 @@
-package com.philosophizer.smoothie.KrogerItemPersistence;
+package com.philosophizer.smoothie.KrogerTest;
 
 import com.philosophizer.smoothie.configuration.aws.DynamoDbConfig;
 import com.philosophizer.smoothie.connectivity.kroger.KrogerClient;

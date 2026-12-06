@@ -1,6 +1,8 @@
 package com.philosophizer.smoothie.repository;
 
 import com.philosophizer.smoothie.model.KrogerItem;
+import com.philosophizer.smoothie.model.OpenFoodFactsItem;
+import com.philosophizer.smoothie.utils.UpcUtils;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Repository;
 import software.amazon.awssdk.enhanced.dynamodb.DynamoDbEnhancedClient;
@@ -27,4 +29,14 @@ public class KrogerItemRepository {
     public void save(KrogerItem item) {
         table.putItem(item);
     }
+
+    public KrogerItem update(KrogerItem partial) {
+        return table.updateItem(r -> r.item(partial).ignoreNulls(true));
+    }
+
+    public void deleteByKey(String searchKey) {
+        table.deleteItem(Key.builder().partitionValue(searchKey).build());
+    }
 }
+
+

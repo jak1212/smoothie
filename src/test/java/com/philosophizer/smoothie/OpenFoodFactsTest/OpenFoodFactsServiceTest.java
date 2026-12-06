@@ -1,4 +1,4 @@
-package com.philosophizer.smoothie.OpenFoodFacts;
+package com.philosophizer.smoothie.OpenFoodFactsTest;
 
 
 import com.philosophizer.smoothie.configuration.aws.DynamoDbConfig;
@@ -125,7 +125,7 @@ public class OpenFoodFactsServiceTest {
 @Test
 void resolveCacheHit() {
     OpenFoodFactsItem first = openFoodFactsService.resolveAndSave(cacheHitUpc);   // may fetch, always saved
-    clearInvocations(offClient);
+    clearInvocations(offClient); //you have to clear the in memory cache to drop the current query then attempt to reach the DB again
 
     OpenFoodFactsItem second = openFoodFactsService.resolveAndSave(cacheHitUpc);  // must come from DynamoDB
 

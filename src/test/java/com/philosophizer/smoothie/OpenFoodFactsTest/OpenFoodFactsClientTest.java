@@ -1,4 +1,4 @@
-package com.philosophizer.smoothie.OpenFoodFacts;
+package com.philosophizer.smoothie.OpenFoodFactsTest;
 
 
 import com.philosophizer.smoothie.connectivity.OpenFoodFacts.OpenFoodFactsClient;
