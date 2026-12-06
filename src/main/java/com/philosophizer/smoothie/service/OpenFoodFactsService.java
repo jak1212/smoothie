@@ -1,7 +1,6 @@
 package com.philosophizer.smoothie.service;
 
 import com.philosophizer.smoothie.connectivity.OpenFoodFacts.OpenFoodFactsClient;
-import com.philosophizer.smoothie.model.OpenFoodFacts.OpenFoodFactsProduct;
 import com.philosophizer.smoothie.model.OpenFoodFacts.OpenFoodFactsResponse;
 import com.philosophizer.smoothie.model.OpenFoodFactsItem;
 import com.philosophizer.smoothie.repository.OpenFoodFactsRepository;
@@ -26,6 +25,8 @@ public class OpenFoodFactsService {
     @Autowired
     private OpenFoodFactsClient openFoodFactsClient;
 
+
+
     private Logger log = LoggerFactory.getLogger(OpenFoodFactsService.class);
 
     static boolean isValidGtin(String d) {
@@ -40,12 +41,12 @@ public class OpenFoodFactsService {
 
     public OpenFoodFactsService(){}
 
-    public void save(OpenFoodFactsItem openFoodFactsItem) {
-        log.debug("Saved OpenFoodFactsItem {}", openFoodFactsItem.toString());
-        openFoodFactsRepository.save(openFoodFactsItem);
-    }
+//    public void save(OpenFoodFactsItem openFoodFactsItem) {
+//        log.debug("Saved OpenFoodFactsItem {}", openFoodFactsItem.toString());
+//        openFoodFactsRepository.save(openFoodFactsItem);
+//    }
 
-    public OpenFoodFactsItem resolve(String upc) {
+    public OpenFoodFactsItem resolveAndSave(String upc) {
         String key = UpcUtils.normalize(upc);
         Optional<OpenFoodFactsItem> cached = openFoodFactsRepository.findByUpc(key);
 

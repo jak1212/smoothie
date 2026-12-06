@@ -16,7 +16,8 @@ public record OpenFoodFactsProduct(@JsonProperty("product_name") String productN
                                    @JsonProperty("ingredients_text") String ingredientsText,
                                    @JsonProperty("nova_group") Integer novaGroup,
                                    @JsonProperty("nova_groups_tags") List<String> novaGroupsTags,
-                                   @JsonProperty("nutriscore_grade") String nutriscoreGrade
+                                   @JsonProperty("nutriscore_grade") String nutriscoreGrade,
+                                   @JsonProperty("code") String code
                                    ) {
     @Override
     public String productName() {
@@ -46,6 +47,11 @@ public record OpenFoodFactsProduct(@JsonProperty("product_name") String productN
     @Override
     public String foodGroups() {
         return foodGroups;
+    }
+
+    @Override
+    public String code() {
+        return code;
     }
 
     @Override

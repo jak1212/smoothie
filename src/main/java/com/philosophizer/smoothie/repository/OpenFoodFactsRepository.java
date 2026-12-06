@@ -29,8 +29,17 @@ public class OpenFoodFactsRepository {
         return Optional.ofNullable(item).filter(i -> !i.isExpired());
     }
 
-    public void save(OpenFoodFactsItem item) {
+    public void save(OpenFoodFactsItem item) { //insert or fully replace
+
         offTable.putItem(item);
+    }
+
+    public void deleteByUpc(String upc) {
+        offTable.deleteItem(Key.builder().partitionValue(UpcUtils.normalize(upc)).build());
+    }
+
+    public OpenFoodFactsItem update(OpenFoodFactsItem partial) {
+        return offTable.updateItem(r -> r.item(partial).ignoreNulls(true));
     }
 
 

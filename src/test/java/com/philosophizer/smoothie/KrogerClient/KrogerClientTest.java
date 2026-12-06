@@ -4,6 +4,7 @@ import com.philosophizer.smoothie.connectivity.kroger.KrogerClient;
 import com.philosophizer.smoothie.model.Kroger.KrogerItemDto;
 import com.philosophizer.smoothie.model.KrogerItem;
 import com.philosophizer.smoothie.model.MatchStatus;
+import com.philosophizer.smoothie.utils.SearchTermNormalizer;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -13,7 +14,7 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-@SpringBootTest(classes = KrogerClient.class)
+@SpringBootTest(classes = {KrogerClient.class, SearchTermNormalizer.class})
 public class KrogerClientTest {
 
     @Autowired
