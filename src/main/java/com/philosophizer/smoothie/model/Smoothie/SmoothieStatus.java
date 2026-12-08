@@ -1,4 +1,4 @@
-package com.philosophizer.smoothie.model;
+package com.philosophizer.smoothie.model.Smoothie;
 
 public enum SmoothieStatus {
     NO_RESULT,
